@@ -1,0 +1,19 @@
+# build do maven
+/target/
+
+# arquivos de IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/private/
+nbactions.xml
+
+# imagens enviadas no upload (ficam fora do projeto)
+/uploads/
+
+# sistema
+.DS_Store
+Thumbs.db
