@@ -15,11 +15,11 @@
             <p:toolbarGroup>
                 <p:commandButton value="#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'Listar':'Voltar'}" 
                                  icon="pi pi-#{cc.attrs.crudBean.estadoCrud == 'LISTAR'?'search':'arrow-left'}"
-                                 actionListener="#{cc.attrs.crudBean.listar()}" update="@form">
+                                 actionListener="#{cc.attrs.crudBean.listar()}" process="@this" update="@form">
                 </p:commandButton>
                 <p:spacer width="5px"></p:spacer>
-                <p:commandButton value="Novo" icon="pi pi-file" actionListener="#{cc.attrs.crudBean.novo()}" update="@form"></p:commandButton>
-                <p:commandButton value="Salvar" icon="pi pi-save" rendered="#{cc.attrs.crudBean.estadoCrud != 'LISTAR'}" actionListener="#{cc.attrs.crudBean.salvar()}" update="@form"></p:commandButton>
+                <p:commandButton value="Novo" icon="pi pi-file" actionListener="#{cc.attrs.crudBean.novo()}" process="@this" update="@form"></p:commandButton>
+                <p:commandButton value="Salvar" icon="pi pi-save" styleClass="ui-button-success" rendered="#{cc.attrs.crudBean.estadoCrud != 'LISTAR'}" actionListener="#{cc.attrs.crudBean.salvar()}" update="@form"></p:commandButton>
             </p:toolbarGroup>
             <p:toolbarGroup align="right">
                 <cc:insertChildren></cc:insertChildren>
