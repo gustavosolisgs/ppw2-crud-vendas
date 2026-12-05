@@ -104,3 +104,14 @@ body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link.ui-state-hover {
     border-radius: 8px;
     border: 1px solid #ddd;
 }
+
+/* dashboard */
+.cards-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+.cards-dashboard .ui-card { text-align: center; }
+.icone-card { font-size: 1.8rem; color: #5e8cd1; }
+.numero-card { font-size: 2.2rem; font-weight: bold; margin: 6px 0; }
