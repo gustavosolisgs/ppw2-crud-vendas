@@ -6,7 +6,7 @@
       xmlns:ui="jakarta.faces.facelets"
       xmlns:f="jakarta.faces.core">
     <h:head>
-        <title>Facelet Title</title>
+        <title>Sistema de Vendas - #{not empty titulo?titulo:"IF Sistemas"}</title>
         <h:outputStylesheet library="sistema" name="css/admin.css"></h:outputStylesheet>
     </h:head>
     <h:body>
@@ -19,7 +19,9 @@
                     <p:menubar>
                         <p:menuitem value="Dashboard" icon="pi pi-gauge" url="index.xhtml"></p:menuitem>
                         <p:submenu label="Cadastros" icon="pi pi-file-check">
-                            <p:menuitem value="Usuários" icon="pi pi-user" url="usuario.xhtml"></p:menuitem>
+                            <p:menuitem value="Marcas" icon="pi pi-bookmark" url="marca.xhtml"></p:menuitem>
+                            <p:menuitem value="Categorias" icon="pi pi-sitemap" url="categoria.xhtml"></p:menuitem>
+                            <p:menuitem value="Produtos" icon="pi pi-box" url="produto.xhtml"></p:menuitem>
                         </p:submenu>
                     </p:menubar>
                 </h:form>
@@ -30,10 +32,8 @@
                         <f:facet name="header">
                             <div class="titulo-"><i class="pi pi-arrow-circle-right"></i> #{not empty titulo?titulo:"IF Sistemas"}</div> 
                         </f:facet>
-                        <p:messages showDetail="true">
-                            <p:autoUpdate></p:autoUpdate>
-                        </p:messages>
-                        <p:growl showDetail="true">
+                        <!-- mensagens de sucesso/erro -->
+                        <p:growl showDetail="true" life="4000">
                             <p:autoUpdate></p:autoUpdate>
                         </p:growl>
                         <ui:insert></ui:insert>
@@ -45,5 +45,10 @@
             </footer>
         </div>
 
+        <!-- confirmação usada nos botões de excluir (p:confirm) -->
+        <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
+            <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
+            <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes ui-button-danger"/>
+        </p:confirmDialog>
     </h:body>
 </html>

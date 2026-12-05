@@ -4,10 +4,25 @@
         <param-name>jakarta.faces.PROJECT_STAGE</param-name>
         <param-value>Development</param-value>
     </context-param>
+    <!-- converte campos vazios em null (senão o @NotNull não funciona nos inputs) -->
+    <context-param>
+        <param-name>jakarta.faces.INTERPRET_EMPTY_STRING_SUBMITTED_VALUES_AS_NULL</param-name>
+        <param-value>true</param-value>
+    </context-param>
+    <!-- pasta onde as imagens dos produtos são salvas (se vazio usa <home do usuário>/vendas-uploads) -->
+    <context-param>
+        <param-name>diretorio.uploads</param-name>
+        <param-value></param-value>
+    </context-param>
     <servlet>
         <servlet-name>Faces Servlet</servlet-name>
         <servlet-class>jakarta.faces.webapp.FacesServlet</servlet-class>
         <load-on-startup>1</load-on-startup>
+        <!-- necessário para o p:fileUpload (limite de 2MB por arquivo) -->
+        <multipart-config>
+            <max-file-size>2097152</max-file-size>
+            <max-request-size>3145728</max-request-size>
+        </multipart-config>
     </servlet>
     <servlet-mapping>
         <servlet-name>Faces Servlet</servlet-name>

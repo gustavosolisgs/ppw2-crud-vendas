@@ -1,4 +1,4 @@
-package br.edu.iftm.ppw2.aula1.util.exception;
+package br.edu.vendas.util.exception;
 
 /**
  *

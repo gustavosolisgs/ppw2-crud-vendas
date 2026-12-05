@@ -2,10 +2,10 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <groupId>br.edu.iftm</groupId>
-    <artifactId>ppw2-java-web-maven</artifactId>
+    <artifactId>ppw2-crud-vendas</artifactId>
     <version>1.0</version>
     <packaging>war</packaging>
-    <name>ppw2-java-web-maven-1.0</name>
+    <name>ppw2-crud-vendas</name>
     
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -44,6 +44,18 @@
             <artifactId>postgresql</artifactId>
             <version>42.7.13</version>
         </dependency>
+        <!-- Hibernate (JPA) -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>7.4.17.Final</version>
+        </dependency>
+        <!-- Bean Validation -->
+        <dependency>
+            <groupId>org.hibernate.validator</groupId>
+            <artifactId>hibernate-validator</artifactId>
+            <version>9.2.0.Final</version>
+        </dependency>
         <!-- Lombok - Remove Boilerplate Getter and Setter -->
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -54,6 +66,7 @@
     </dependencies>
     
     <build>
+        <finalName>ppw2-crud-vendas</finalName>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

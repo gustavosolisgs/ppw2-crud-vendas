@@ -1,6 +1,6 @@
-package br.edu.iftm.ppw2.aula1.util;
+package br.edu.vendas.util;
 
-import br.edu.iftm.ppw2.aula1.util.exception.ErroSistemaException;
+import br.edu.vendas.util.exception.ErroSistemaException;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import java.io.Serializable;
