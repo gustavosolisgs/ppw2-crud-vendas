@@ -8,6 +8,7 @@
                 xmlns:p="primefaces">
     <ui:param name="titulo" value="Dashboard"></ui:param>
 
+    <h:form>
     <div class="cards-dashboard">
         <p:card>
             <i class="pi pi-bookmark icone-card"></i>
@@ -37,4 +38,5 @@
             <p:tag value="#{p.quantidadeEstoque}" severity="#{p.quantidadeEstoque == 0 ? 'danger' : 'warning'}"/>
         </p:column>
     </p:dataTable>
+    </h:form>
 </ui:composition>

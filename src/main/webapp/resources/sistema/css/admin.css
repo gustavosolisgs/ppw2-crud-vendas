@@ -115,3 +115,5 @@ body .ui-menu .ui-menu-list .ui-menuitem .ui-menuitem-link.ui-state-hover {
 .cards-dashboard .ui-card { text-align: center; }
 .icone-card { font-size: 1.8rem; color: #5e8cd1; }
 .numero-card { font-size: 2.2rem; font-weight: bold; margin: 6px 0; }
+.formulario { width: auto; }
+.formulario td:first-child { width: 130px; vertical-align: top; padding-top: 12px; }

@@ -46,9 +46,11 @@
         </div>
 
         <!-- confirmação usada nos botões de excluir (p:confirm) -->
+        <h:form id="formConfirmacao">
         <p:confirmDialog global="true" showEffect="fade" hideEffect="fade" responsive="true" width="350">
             <p:commandButton value="Não" type="button" styleClass="ui-confirmdialog-no ui-button-flat"/>
             <p:commandButton value="Sim" type="button" styleClass="ui-confirmdialog-yes ui-button-danger"/>
         </p:confirmDialog>
+        </h:form>
     </h:body>
 </html>

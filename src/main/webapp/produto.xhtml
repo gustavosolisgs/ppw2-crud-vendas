@@ -12,7 +12,7 @@
         <si:toolbarCrud crudBean="#{produtoBean}"/>
 
         <!-- formulário de cadastro/edição -->
-        <p:panelGrid columns="2" styleClass="ui-noborder formulario" rendered="#{produtoBean.estadoCrud != 'LISTAR'}">
+        <p:panelGrid columns="2" layout="tabular" styleClass="ui-noborder formulario" rendered="#{produtoBean.estadoCrud != 'LISTAR'}">
             <p:outputLabel for="@next" value="Nome"/>
             <p:inputText value="#{produtoBean.entidade.nome}" required="true" maxlength="150"
                          requiredMessage="Informe o nome do produto."/>
@@ -54,10 +54,10 @@
                 </h:panelGroup>
                 <p:fileUpload mode="advanced" auto="true" listener="#{produtoBean.upload}" update="painelImagem"
                               label="Escolher imagem" chooseIcon="pi pi-image"
-                              allowTypes="/(\.|\/)(jpe?g|png|webp)$/" accept=".jpg,.jpeg,.png,.webp"
-                              sizeLimit="2097152" fileLimit="1"
-                              invalidFileMessage="Formato não permitido (use JPG, PNG ou WEBP)."
-                              invalidSizeMessage="A imagem deve ter no máximo 2MB."/>
+                              accept=".jpg,.jpeg,.png,.webp">
+                    <!-- no PrimeFaces 15 a validação de tipo/tamanho fica no p:validateFile -->
+                    <p:validateFile allowTypes="/(\.|\/)(jpe?g|png|webp)$/" sizeLimit="2097152" fileLimit="1"/>
+                </p:fileUpload>
                 <span class="texto-ajuda">JPG, PNG ou WEBP de até 2MB.</span>
             </h:panelGroup>
         </p:panelGrid>

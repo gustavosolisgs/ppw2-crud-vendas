@@ -12,7 +12,7 @@
         <si:toolbarCrud crudBean="#{categoriaBean}"/>
 
         <!-- formulário de cadastro/edição -->
-        <p:panelGrid columns="2" styleClass="ui-noborder formulario" rendered="#{categoriaBean.estadoCrud != 'LISTAR'}">
+        <p:panelGrid columns="2" layout="tabular" styleClass="ui-noborder formulario" rendered="#{categoriaBean.estadoCrud != 'LISTAR'}">
             <p:outputLabel for="@next" value="Nome"/>
             <p:inputText value="#{categoriaBean.entidade.nome}" required="true" maxlength="100"
                          requiredMessage="Informe o nome da categoria."/>
