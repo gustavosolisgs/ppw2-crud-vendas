@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template.xhtml"
+                xmlns:p="primefaces"
+                xmlns:si="jakarta.faces.composite/sicomp">
+    <ui:param name="titulo" value="Gerenciar Categorias"></ui:param>
+    <h:form id="form">
+        <si:toolbarCrud crudBean="#{categoriaBean}"/>
+
+        <!-- formulário de cadastro/edição -->
+        <p:panelGrid columns="2" styleClass="ui-noborder formulario" rendered="#{categoriaBean.estadoCrud != 'LISTAR'}">
+            <p:outputLabel for="@next" value="Nome"/>
+            <p:inputText value="#{categoriaBean.entidade.nome}" required="true" maxlength="100"
+                         requiredMessage="Informe o nome da categoria."/>
+
+            <p:outputLabel for="@next" value="Categoria pai"/>
+            <p:selectOneMenu value="#{categoriaBean.entidade.categoriaPai}" converter="categoriaConverter"
+                             filter="true" filterMatchMode="contains" style="width: 350px">
+                <f:selectItem itemLabel="Nenhuma (categoria raiz)" itemValue="#{null}" noSelectionOption="true"/>
+                <f:selectItems value="#{categoriaBean.opcoesPai}" var="c" itemValue="#{c}" itemLabel="#{c.nomeIndentado}"/>
+            </p:selectOneMenu>
+        </p:panelGrid>
+
+        <!-- listagem (já vem na ordem da árvore) -->
+        <p:dataTable value="#{categoriaBean.entidades}" var="c" rendered="#{categoriaBean.estadoCrud == 'LISTAR'}"
+                     filteredValue="#{categoriaBean.entidadesFiltradas}" widgetVar="tabelaCategorias"
+                     paginator="true" rows="10" rowsPerPageTemplate="5,10,20"
+                     paginatorPosition="bottom" emptyMessage="Nenhuma categoria encontrada." stripedRows="true">
+            <p:column headerText="Id" style="width: 80px">
+                #{c.id}
+            </p:column>
+            <p:column headerText="Nome" filterBy="#{c.nome}" filterMatchMode="contains">
+                <span style="padding-left: #{c.nivel * 22}px">
+                    <i class="pi #{c.nivel == 0 ? 'pi-folder' : 'pi-angle-right'}" style="margin-right: 6px; color: #5e8cd1"></i>
+                    #{c.nome}
+                </span>
+            </p:column>
+            <p:column headerText="Caminho" sortBy="#{c.caminho}" filterBy="#{c.caminho}" filterMatchMode="contains">
+                <span class="texto-ajuda">#{c.caminho}</span>
+            </p:column>
+            <p:column headerText="Ações" style="width: 110px">
+                <p:commandButton icon="pi pi-pencil" title="Editar" styleClass="rounded-button ui-button-flat"
+                                 actionListener="#{categoriaBean.editar(c)}" process="@this" update="@form"/>
+                <p:commandButton icon="pi pi-trash" title="Excluir" styleClass="rounded-button ui-button-flat ui-button-danger"
+                                 actionListener="#{categoriaBean.excluir(c)}" process="@this" update="@form">
+                    <p:confirm header="Excluir categoria" message="Deseja excluir a categoria #{c.nome}?" icon="pi pi-exclamation-triangle"/>
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</ui:composition>
