@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:f="jakarta.faces.core"
+                xmlns:ui="jakarta.faces.facelets"
+                template="/template.xhtml"
+                xmlns:p="primefaces"
+                xmlns:si="jakarta.faces.composite/sicomp">
+    <ui:param name="titulo" value="Gerenciar Produtos"></ui:param>
+    <h:form id="form" enctype="multipart/form-data">
+        <si:toolbarCrud crudBean="#{produtoBean}"/>
+
+        <!-- formulário de cadastro/edição -->
+        <p:panelGrid columns="2" styleClass="ui-noborder formulario" rendered="#{produtoBean.estadoCrud != 'LISTAR'}">
+            <p:outputLabel for="@next" value="Nome"/>
+            <p:inputText value="#{produtoBean.entidade.nome}" required="true" maxlength="150"
+                         requiredMessage="Informe o nome do produto."/>
+
+            <p:outputLabel for="@next" value="Descrição"/>
+            <p:inputTextarea value="#{produtoBean.entidade.descricao}" rows="4" autoResize="false"/>
+
+            <p:outputLabel for="@next" value="Preço"/>
+            <p:inputNumber value="#{produtoBean.entidade.preco}" required="true" symbol="R$ "
+                           decimalSeparator="," thousandSeparator="." decimalPlaces="2" minValue="0.01"
+                           requiredMessage="Informe o preço."/>
+
+            <p:outputLabel for="@next" value="Estoque"/>
+            <p:spinner value="#{produtoBean.entidade.quantidadeEstoque}" min="0" required="true"
+                       requiredMessage="Informe a quantidade em estoque."/>
+
+            <p:outputLabel for="@next" value="Marca"/>
+            <p:selectOneMenu value="#{produtoBean.entidade.marca}" converter="marcaConverter" required="true"
+                             requiredMessage="Selecione a marca." filter="true" filterMatchMode="contains" style="width: 350px">
+                <f:selectItem itemLabel="Selecione..." noSelectionOption="true"/>
+                <f:selectItems value="#{produtoBean.marcas}" var="m" itemValue="#{m}"
+                               itemLabel="#{m.nome}#{m.ativo ? '' : ' (inativa)'}"/>
+            </p:selectOneMenu>
+
+            <p:outputLabel for="@next" value="Categoria"/>
+            <p:selectOneMenu value="#{produtoBean.entidade.categoria}" converter="categoriaConverter" required="true"
+                             requiredMessage="Selecione a categoria." filter="true" filterMatchMode="contains" style="width: 350px">
+                <f:selectItem itemLabel="Selecione..." noSelectionOption="true"/>
+                <f:selectItems value="#{produtoBean.categorias}" var="c" itemValue="#{c}" itemLabel="#{c.nomeIndentado}"/>
+            </p:selectOneMenu>
+
+            <p:outputLabel value="Imagem"/>
+            <h:panelGroup id="painelImagem" layout="block">
+                <h:panelGroup rendered="#{not empty produtoBean.entidade.caminhoImagem}" layout="block">
+                    <p:graphicImage url="/imagens/#{produtoBean.entidade.caminhoImagem}" styleClass="previa-imagem"/>
+                    <br/>
+                    <p:commandButton value="Remover imagem" icon="pi pi-times" styleClass="ui-button-flat ui-button-danger"
+                                     actionListener="#{produtoBean.removerImagem}" process="@this" update="painelImagem"/>
+                </h:panelGroup>
+                <p:fileUpload mode="advanced" auto="true" listener="#{produtoBean.upload}" update="painelImagem"
+                              label="Escolher imagem" chooseIcon="pi pi-image"
+                              allowTypes="/(\.|\/)(jpe?g|png|webp)$/" accept=".jpg,.jpeg,.png,.webp"
+                              sizeLimit="2097152" fileLimit="1"
+                              invalidFileMessage="Formato não permitido (use JPG, PNG ou WEBP)."
+                              invalidSizeMessage="A imagem deve ter no máximo 2MB."/>
+                <span class="texto-ajuda">JPG, PNG ou WEBP de até 2MB.</span>
+            </h:panelGroup>
+        </p:panelGrid>
+
+        <!-- listagem -->
+        <p:dataTable value="#{produtoBean.entidades}" var="p" rendered="#{produtoBean.estadoCrud == 'LISTAR'}"
+                     filteredValue="#{produtoBean.entidadesFiltradas}" widgetVar="tabelaProdutos"
+                     paginator="true" rows="10" rowsPerPageTemplate="5,10,20"
+                     paginatorPosition="bottom" emptyMessage="Nenhum produto encontrado." stripedRows="true">
+            <p:column headerText="Imagem" style="width: 80px; text-align: center">
+                <p:graphicImage url="/imagens/#{p.caminhoImagem}" styleClass="miniatura"
+                                rendered="#{not empty p.caminhoImagem}"/>
+                <h:panelGroup styleClass="sem-imagem" rendered="#{empty p.caminhoImagem}">
+                    <i class="pi pi-image"></i>
+                </h:panelGroup>
+            </p:column>
+            <p:column headerText="Nome" sortBy="#{p.nome}" filterBy="#{p.nome}" filterMatchMode="contains">
+                #{p.nome}
+            </p:column>
+            <p:column headerText="Marca" sortBy="#{p.marca.nome}" filterBy="#{p.marca.nome}" filterMatchMode="contains">
+                #{p.marca.nome}
+            </p:column>
+            <p:column headerText="Categoria" sortBy="#{p.categoria.caminho}" filterBy="#{p.categoria.caminho}" filterMatchMode="contains">
+                #{p.categoria.caminho}
+            </p:column>
+            <p:column headerText="Preço" sortBy="#{p.preco}" style="width: 130px; text-align: right">
+                <h:outputText value="#{p.preco}">
+                    <f:convertNumber type="currency" currencySymbol="R$" locale="pt_BR"/>
+                </h:outputText>
+            </p:column>
+            <p:column headerText="Estoque" sortBy="#{p.quantidadeEstoque}" style="width: 110px; text-align: center">
+                <p:tag value="#{p.quantidadeEstoque}" severity="#{p.quantidadeEstoque == 0 ? 'danger' : (p.quantidadeEstoque lt 5 ? 'warning' : 'success')}"/>
+            </p:column>
+            <p:column headerText="Ações" style="width: 110px">
+                <p:commandButton icon="pi pi-pencil" title="Editar" styleClass="rounded-button ui-button-flat"
+                                 actionListener="#{produtoBean.editar(p)}" process="@this" update="@form"/>
+                <p:commandButton icon="pi pi-trash" title="Excluir" styleClass="rounded-button ui-button-flat ui-button-danger"
+                                 actionListener="#{produtoBean.excluir(p)}" process="@this" update="@form">
+                    <p:confirm header="Excluir produto" message="Deseja excluir o produto #{p.nome}?" icon="pi pi-exclamation-triangle"/>
+                </p:commandButton>
+            </p:column>
+        </p:dataTable>
+    </h:form>
+</ui:composition>
