@@ -2,6 +2,8 @@
 
 Atividade de Programação para Web 2 (IFTM): CRUD de **Marcas**, **Categorias** (com subcategorias) e **Produtos** (com upload de imagem) usando JSF + PrimeFaces + Hibernate + PostgreSQL.
 
+Disciplina: Programação para Web 2 - Prof. Danilo Souza Almeida.
+
 Feito a partir do projeto base `ppw2-java-web-maven` passado em aula (template, `GenericCrud`, componente `toolbarCrud` e `JSFUtil`).
 
 ## Integrantes
